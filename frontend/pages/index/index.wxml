@@ -1,0 +1,74 @@
+<view class="page-container">
+  <view class="header-section">
+    <view class="logo-container">
+      <view class="logo-icon">💊</view>
+      <text class="app-title">怎么吃-AI智能助手</text>
+    </view>
+    <text class="app-subtitle">智能分析药品信息，安全用药好帮手</text>
+  </view>
+
+  <view class="search-section">
+    <view class="search-box">
+      <view class="search-input-wrapper">
+        <image class="search-icon-img" src="/images/search.png" mode="aspectFit"></image>
+        <input
+          class="search-input"
+          placeholder="请输入药品名称"
+          value="{{searchValue}}"
+          bindinput="onInputChange"
+          bindconfirm="onSearch"
+          confirm-type="search"
+        />
+        <view class="voice-btn" bindtap="onVoiceInput">
+          <text class="voice-icon">🎤</text>
+        </view>
+      </view>
+      <button class="search-btn {{isLoading ? 'loading' : ''}}" bindtap="onSearch" disabled="{{isLoading}}">
+        <text class="search-btn-text">{{isLoading ? '分析中...' : '查询'}}</text>
+      </button>
+    </view>
+
+    <view class="scan-btn" bindtap="onScanCode">
+      <image class="scan-icon-img" src="/images/scan.png" mode="aspectFit"></image>
+      <text class="scan-text">扫码识别</text>
+    </view>
+  </view>
+
+  <view class="history-section" wx:if="{{recentHistory.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近查询</text>
+    </view>
+    <view class="history-list">
+      <view
+        class="history-item"
+        wx:for="{{recentHistory}}"
+        wx:key="id"
+        bindtap="onHistoryItemTap"
+        data-name="{{item.medicineName}}"
+      >
+        <view class="history-icon-wrapper">
+          <text class="history-icon">💊</text>
+        </view>
+        <text class="history-name">{{item.medicineName}}</text>
+        <view class="history-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips-section" wx:else>
+    <view class="tips-card">
+      <view class="tips-item">
+        <text class="tips-icon">🔍</text>
+        <text class="tips-text">输入药品名称或缩写</text>
+      </view>
+      <view class="tips-item">
+        <text class="tips-icon">🎤</text>
+        <text class="tips-text">点击麦克风语音输入</text>
+      </view>
+      <view class="tips-item">
+        <text class="tips-icon">📷</text>
+        <text class="tips-text">扫码快速识别药品</text>
+      </view>
+    </view>
+  </view>
+</view>

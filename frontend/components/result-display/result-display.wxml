@@ -1,0 +1,32 @@
+<view class="result-display">
+  <view class="section-tabs">
+    <view class="tab {{activeSection === 'purpose' ? 'active' : ''}}" bindtap="onSectionChange" data-section="purpose">用途</view>
+    <view class="tab {{activeSection === 'dosage' ? 'active' : ''}}" bindtap="onSectionChange" data-section="dosage">用法</view>
+    <view class="tab {{activeSection === 'sideEffects' ? 'active' : ''}}" bindtap="onSectionChange" data-section="sideEffects">副作用</view>
+    <view class="tab {{activeSection === '搭配建议' ? 'active' : ''}}" bindtap="onSectionChange" data-section="搭配建议">搭配</view>
+    <view class="tab {{activeSection === 'contraindications' ? 'active' : ''}}" bindtap="onSectionChange" data-section="contraindications">禁忌</view>
+  </view>
+
+  <view class="section-content">
+    <view wx:if="{{activeSection === 'purpose'}}" class="content-item">
+      <text class="content-title">药品用途</text>
+      <text class="content-text">{{medicine.purpose}}</text>
+    </view>
+    <view wx:if="{{activeSection === 'dosage'}}" class="content-item">
+      <text class="content-title">服用方法</text>
+      <text class="content-text">{{medicine.dosage}}</text>
+    </view>
+    <view wx:if="{{activeSection === 'sideEffects'}}" class="content-item warning">
+      <text class="content-title">副作用</text>
+      <text class="content-text">{{medicine.sideEffects}}</text>
+    </view>
+    <view wx:if="{{activeSection === '搭配建议'}}" class="content-item">
+      <text class="content-title">搭配建议</text>
+      <text class="content-text">{{medicine['搭配建议']}}</text>
+    </view>
+    <view wx:if="{{activeSection === 'contraindications'}}" class="content-item danger">
+      <text class="content-title">使用禁忌</text>
+      <text class="content-text">{{medicine.contraindications}}</text>
+    </view>
+  </view>
+</view>

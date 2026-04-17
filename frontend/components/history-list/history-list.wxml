@@ -1,0 +1,19 @@
+<view class="history-list">
+  <view class="list-item" wx:for="{{list}}" wx:key="id" bindtap="onItemClick" data-item="{{item}}">
+    <view class="item-icon {{item.isFavorite ? 'favorite' : ''}}">
+      <text class="icon-text">{{item.isFavorite ? '❤️' : '💊'}}</text>
+    </view>
+    <view class="item-info">
+      <text class="item-name">{{item.medicineName || item.name}}</text>
+      <text class="item-time">{{item.queryTime}}</text>
+    </view>
+    <view class="item-action" catchtap="onDeleteItem" data-item="{{item}}">
+      <text class="action-icon">🗑️</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无记录</text>
+  </view>
+</view>

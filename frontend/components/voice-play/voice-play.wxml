@@ -1,0 +1,6 @@
+<view class="voice-play">
+  <view class="play-btn {{isPlaying ? 'playing' : ''}}" bindtap="onPlay">
+    <text class="btn-icon">{{isPlaying ? '⏸️' : '▶️'}}</text>
+    <text class="btn-text">{{isPlaying ? '暂停' : '播放'}}</text>
+  </view>
+</view>

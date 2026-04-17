@@ -1,0 +1,25 @@
+.voice-play {
+  display: inline-block;
+}
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  background: #1A73E8;
+  border-radius: 50rpx;
+  color: #ffffff;
+}
+
+.play-btn.playing {
+  background: #34A853;
+}
+
+.btn-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.btn-text {
+  font-size: 28rpx;
+}

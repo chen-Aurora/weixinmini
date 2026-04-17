@@ -1,0 +1,38 @@
+.voice-input {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx;
+}
+
+.voice-btn {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 40rpx;
+  background: #F5F7FA;
+  border-radius: 50rpx;
+  border: 2rpx solid #1A73E8;
+}
+
+.voice-btn.recording {
+  background: #1A73E8;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.voice-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.voice-text {
+  font-size: 28rpx;
+  color: #1A73E8;
+}
+
+.voice-btn.recording .voice-text {
+  color: #ffffff;
+}

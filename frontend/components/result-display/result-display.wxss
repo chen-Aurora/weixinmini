@@ -1,0 +1,80 @@
+.result-display {
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.section-tabs {
+  display: flex;
+  background: #F5F7FA;
+  padding: 0 10rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  color: #666666;
+  position: relative;
+}
+
+.tab.active {
+  color: #1A73E8;
+  font-weight: 500;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #1A73E8;
+  border-radius: 2rpx;
+}
+
+.section-content {
+  padding: 30rpx;
+}
+
+.content-item {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.content-text {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.content-item.warning .content-title {
+  color: #FF9800;
+}
+
+.content-item.warning .content-text {
+  color: #FF9800;
+}
+
+.content-item.danger .content-title {
+  color: #EA4335;
+}
+
+.content-item.danger .content-text {
+  color: #EA4335;
+}
